@@ -163,7 +163,7 @@ defmodule Dialyzer do
   # should have been but wasn't resolved in https://github.com/elixir-lang/elixir/issues/9465
   defp filter(
          dialyzer_warning =
-           {:warn_failing_call, {~c"lib/logger.ex", {1009, 41}},
+           {:warn_failing_call, {~c"lib/logger.ex", {1003, 41}},
             {:call, [Logger, :__do_log__, _, [3], :only_sig, _, _, {false, :none}]}}
        ),
        do:
@@ -290,7 +290,7 @@ defmodule Dialyzer do
          dialyzer_warning =
            {:warn_matching, {~c"lib/kernel.ex", location}, {:pattern_match, [~c"pattern 'false'", ~c"'true'"]}}
        )
-       when location in [{2193, 15}, {3743, 17}, {4205, 13}, {4302, 13}, {4708, 15}],
+       when location in [{2193, 15}, {3766, 17}, {4226, 13}, {4323, 13}, {4729, 15}],
        do: filtered(comment: "inlined bootstrap check stuff", id: @id, data: dialyzer_warning)
 
   @id __ENV__.line
